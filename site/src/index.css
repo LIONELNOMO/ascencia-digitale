@@ -1,0 +1,161 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-marine: #102e3d;
+  --color-marine-deep: #0a1f29;
+  --color-marine-line: #2a5266;
+  --color-turquoise: #11b3a4;
+  --color-turquoise-light: #3cc6b9;
+  --color-paper: #f4f3ef;
+  --color-paper-shade: #e7e4da;
+  --color-mist: #b9c9cf;
+  --color-slate: #3d5866;
+
+  --font-display: 'Montserrat Variable', 'Montserrat', ui-sans-serif, sans-serif;
+  --font-sans: 'DM Sans Variable', 'DM Sans', ui-sans-serif, system-ui, sans-serif;
+
+  --breakpoint-xs: 23rem;
+  --breakpoint-3xl: 112rem;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scrollbar-color: var(--color-marine-line) var(--color-paper);
+  }
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+  .lenis.lenis-stopped {
+    overflow: clip;
+  }
+
+  body {
+    background: var(--color-paper);
+    color: var(--color-marine);
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    caret-color: var(--color-turquoise);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background: var(--color-turquoise);
+    color: var(--color-marine);
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  a {
+    text-underline-offset: 0.22em;
+    text-decoration-thickness: 2px;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-marine);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+  .on-dark :focus-visible {
+    outline-color: var(--color-turquoise);
+  }
+}
+
+@layer components {
+  /* Titres : Montserrat 650, casse normale, interligne serré. */
+  .display {
+    font-family: var(--font-display);
+    font-weight: 650;
+    line-height: 1.04;
+    letter-spacing: -0.035em;
+  }
+
+  /* Lignes découpées par SplitText : chaque ligne glisse depuis son propre masque. */
+  .split-mask {
+    overflow: clip;
+    padding-bottom: 0.08em;
+    margin-bottom: -0.08em;
+  }
+
+  /* Pilules d'action. */
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    min-height: 3rem;
+    padding: 0.75rem 1.4rem;
+    border-radius: 999px;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 0.98rem;
+    line-height: 1.1;
+    transition:
+      background-color 160ms ease-out,
+      color 160ms ease-out,
+      transform 160ms ease-out;
+  }
+  .pill:active {
+    transform: scale(0.97);
+  }
+  .pill-teal {
+    background: var(--color-turquoise);
+    color: var(--color-marine);
+  }
+  .pill-teal:hover {
+    background: var(--color-turquoise-light);
+  }
+  .pill-dark {
+    background: var(--color-marine);
+    color: var(--color-paper);
+  }
+  .pill-dark:hover {
+    background: var(--color-marine-deep);
+  }
+  .pill-ghost {
+    border: 2px solid currentColor;
+  }
+  .pill-ghost:hover {
+    background: color-mix(in srgb, currentColor 10%, transparent);
+  }
+}
+
+/* Autocollant circulaire qui tourne lentement. */
+@keyframes spin-slow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.spin-slow {
+  animation: spin-slow 18s linear infinite;
+}
+
+/* Bandeau défilant. */
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.marquee-track {
+  animation: marquee 32s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spin-slow,
+  .marquee-track {
+    animation: none;
+  }
+}
